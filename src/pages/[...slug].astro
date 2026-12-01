@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DatedContentDisclaimer from '../components/DatedContentDisclaimer.astro';
 import HeroImage from '../components/HeroImage.astro';
@@ -34,10 +34,10 @@ export async function getStaticPaths() {
 }
 
 const { entry, prevPost, nextPost } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 // Calculate read time
-const readTime = calculateReadTimeFromMarkdown(entry.body);
+const readTime = calculateReadTimeFromMarkdown(entry.body ?? '');
 
 // Format date for Pagefind metadata
 const publishDate = new Date(entry.data.pubDate).toLocaleDateString('en-US', {
@@ -60,7 +60,6 @@ const canonicalURL = `https://kevinjalbert.com/${entry.data.permalink}/`;
   <HeroImage
     heroImage={entry.data.heroImage}
     heroImageAlt={entry.data.heroImageAlt}
-    pullImageAttribution={entry.data.pull_image_attribution}
     title={entry.data.title}
   />
 
@@ -78,7 +77,7 @@ const canonicalURL = `https://kevinjalbert.com/${entry.data.permalink}/`;
       <!-- Metadata and Tags in a more compact layout -->
       <PostHeader
         pubDate={entry.data.pubDate}
-        postBody={entry.body}
+        postBody={entry.body ?? ''}
         tags={entry.data.tags}
       />
     </div>
@@ -101,7 +100,7 @@ const canonicalURL = `https://kevinjalbert.com/${entry.data.permalink}/`;
 
   <!-- Post Navigation -->
   <PostNavigation
-    prevPost={prevPost}
-    nextPost={nextPost}
+    prevPost={prevPost ?? undefined}
+    nextPost={nextPost ?? undefined}
   />
 </Layout>

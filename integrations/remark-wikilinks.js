@@ -124,7 +124,7 @@ export default function remarkWikilinks() {
 
           // If it's just a filename, prefix with assets/
           if (!imagePath.includes('/')) {
-            imagePath = `assets/${imagePath}/`;
+            imagePath = `assets/${imagePath}`;
           }
 
           // Remove the ! from the previous text node if it exists

@@ -1,20 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
 export async function getStaticPaths() {
   const pageEntries = await getCollection('pages');
   return pageEntries.map(entry => ({
-    params: { page: entry.slug },
+    params: { page: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 // Generate canonical URL for this page
-const canonicalURL = `https://kevinjalbert.com/${entry.slug}/`;
+const canonicalURL = `https://kevinjalbert.com/${entry.id}/`;
 ---
 
 <Layout title={entry.data.title} description={entry.data.description} canonical={canonicalURL}>

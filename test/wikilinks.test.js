@@ -58,28 +58,28 @@ describe('Wikilinks Plugin', () => {
   describe('Page wikilinks', () => {
     it('should convert page wikilinks to markdown links', async () => {
       const input = 'Check out [[My Other Post]] for more info.';
-      const expected = 'Check out [My Other Post](/my-other-post) for more info.';
+      const expected = 'Check out [My Other Post](/my-other-post/) for more info.';
       const result = await processWikilinks(input);
       expect(result).toBe(expected);
     });
 
     it('should handle page links with special characters', async () => {
       const input = 'See [[Another Page]] for details.';
-      const expected = 'See [Another Page](/another-page) for details.';
+      const expected = 'See [Another Page](/another-page/) for details.';
       const result = await processWikilinks(input);
       expect(result).toBe(expected);
     });
 
     it('should handle wikilinks with alt text', async () => {
       const input = 'Check out [[../Docker Compose DNS Consistency (DCDC)/Docker Compose DNS Consistency (DCDC)|Docker Compose DNS Consistency (DCDC)]] for more info.';
-      const expected = 'Check out [Docker Compose DNS Consistency (DCDC)](/docker-compose-dns-consistency-dcdc) for more info.';
+      const expected = 'Check out [Docker Compose DNS Consistency (DCDC)](/docker-compose-dns-consistency-dcdc/) for more info.';
       const result = await processWikilinks(input);
       expect(result).toBe(expected);
     });
 
     it('should handle simple alt text cases', async () => {
       const input = 'See [[My Post|Custom Display Text]] for details.';
-      const expected = 'See [Custom Display Text](/my-post) for details.';
+      const expected = 'See [Custom Display Text](/my-post/) for details.';
       const result = await processWikilinks(input);
       expect(result).toBe(expected);
     });
@@ -88,14 +88,14 @@ describe('Wikilinks Plugin', () => {
   describe('Mixed content', () => {
     it('should handle both image and page wikilinks in the same content', async () => {
       const input = 'Text before ![[image.jpg]] and [[Another Page]] after.';
-      const expected = 'Text before ![](assets/image.jpg) and [Another Page](/another-page) after.';
+      const expected = 'Text before ![](assets/image.jpg) and [Another Page](/another-page/) after.';
       const result = await processWikilinks(input);
       expect(result).toBe(expected);
     });
 
     it('should handle complex mixed content', async () => {
       const input = 'Look at ![[chart.jpg]] and visit [[Another Page]].';
-      const expected = 'Look at ![](assets/chart.jpg) and visit [Another Page](/another-page).';
+      const expected = 'Look at ![](assets/chart.jpg) and visit [Another Page](/another-page/).';
       const result = await processWikilinks(input);
       expect(result).toBe(expected);
     });

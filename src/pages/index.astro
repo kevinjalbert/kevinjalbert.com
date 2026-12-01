@@ -62,7 +62,7 @@ function getCleanSlug(post) {
     <div class="space-y-6">
       {recentPosts.map((post) => {
         const publishDate = formatDate(post.data.pubDate);
-        const readTime = calculateReadTimeFromMarkdown(post.body);
+        const readTime = calculateReadTimeFromMarkdown(post.body ?? '');
         const cleanSlug = getCleanSlug(post);
 
         return (

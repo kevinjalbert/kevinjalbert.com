@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 import remarkWikilinks from './integrations/remark-wikilinks.js';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import astroBrokenLinksChecker from 'astro-broken-links-checker';
 
 // https://astro.build/config
@@ -14,9 +15,9 @@ export default defineConfig({
 
   // Configure markdown processing
   markdown: {
-    remarkPlugins: [
-      remarkWikilinks, // Our comprehensive plugin for all wikilinks (images and pages)
-    ],
+    processor: unified({
+      remarkPlugins: [remarkWikilinks],
+    }),
     syntaxHighlight: 'shiki',
     shikiConfig: {
       theme: 'one-light',
@@ -34,9 +35,12 @@ export default defineConfig({
   // publicDir: './public',
 
   // Configure integrations
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
   integrations: [
     sitemap(),
-    tailwind(),
     astroBrokenLinksChecker({
       logFilePath: 'broken-links.log', // Log broken links to a file
       throwError: true, // Fail the build if broken links are detected

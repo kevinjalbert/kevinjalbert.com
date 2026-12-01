@@ -1,5 +1,4 @@
 import { getCollection } from 'astro:content';
-import { marked } from 'marked';
 
 export interface SearchResult {
   permalink: string;
@@ -32,7 +31,7 @@ export async function generateSearchIndex(): Promise<SearchResult[]> {
     });
 
     // Get content text (we'll extract from the raw body for search purposes)
-    const contentText = post.body.replace(/\s+/g, ' ').trim();
+    const contentText = (post.body ?? '').replace(/\s+/g, ' ').trim();
 
     searchIndex.push({
       permalink: post.data.permalink,
